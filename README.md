@@ -10,10 +10,17 @@ of the vscode extension samples and hacked out everything I didn't think I neede
 
 <img width="1512" alt="image" src="https://user-images.githubusercontent.com/13520633/174917933-384f7422-8879-4e58-b973-133b30f4b5c2.png">
 
+## Interaction
+
+Click the stage to focus the viewer. Scratch projects can respond to letters,
+numbers, arrow keys, Space, and Enter.
+
+When a project uses `ask and wait`, type in the field at the bottom of the stage and press
+Enter or click the purple checkmark. Project keyboard controls pause while a question is open.
+
 ## Current Limitations
 
 - Variable/List monitors are not yet supported.
-- The "ask and wait" block doesn't work yet.
 - No sound on music blocks (I need to figure out how to load the assets).
 
 ## Planned Features

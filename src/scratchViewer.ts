@@ -96,28 +96,80 @@ export class ScratchViewerEditorProvider implements vscode.CustomReadonlyEditorP
 							height: 100vh;
 							display: flex;
 							flex-flow: column;
-							overflow: hidden
+							overflow: auto;
 						}
 						.controls > * {
 							display: inline-block;
 							font-size: 2.5em !important;
 						}
-						#scratch-stage {
+						.stage {
+							position: relative;
+							width: 100%;
 							max-width: 480px;
-							min-width: 240px;
+							flex-shrink: 0;
+						}
+						#scratch-stage {
+							display: block;
+							width: 100%;
 							height: auto;
 						}
-						h3 {
-							margin-left: 1em;
-						}
-						#console {
-							background-color: #000;
-							padding: 1em;
-							margin: 0;
-							width: 100%;
-							white-space: pre-wrap;
-							overflow-y: scroll;
+						#answer-form {
+							position: absolute;
+							inset: auto 8px 8px;
 							box-sizing: border-box;
+							max-height: calc(100% - 16px);
+							overflow: auto;
+							padding: 16px;
+							border: 2px solid rgb(0 0 0 / 15%);
+							border-radius: 8px;
+							background: white;
+							color: #575e75;
+							font: bold 12px "Helvetica Neue", Helvetica, Arial, sans-serif;
+						}
+						#question:not(:empty) {
+							display: block;
+							margin-bottom: 8px;
+							overflow-wrap: anywhere;
+						}
+						.answer-row {
+							position: relative;
+							display: flex;
+						}
+						#answer {
+							box-sizing: border-box;
+							width: 100%;
+							min-width: 0;
+							height: 32px;
+							padding: 0 32px 0 12px;
+							border: 1px solid rgb(0 0 0 / 15%);
+							border-radius: 16px;
+							font: 10px "Helvetica Neue", Helvetica, Arial, sans-serif;
+							color: inherit;
+							background: white;
+							caret-color: currentColor;
+						}
+						#answer:hover, #answer:focus {
+							border-color: #855cd6;
+						}
+						#answer:focus {
+							outline: none;
+							box-shadow: 0 0 0 3px rgb(133 92 214 / 35%);
+						}
+						.answer-row button {
+							position: absolute;
+							top: 4px;
+							right: 4px;
+							width: 24px;
+							height: 24px;
+							padding: 0;
+							border: 0;
+							border-radius: 50%;
+							background: #855cd6;
+							color: white;
+							cursor: pointer;
+						}
+						.answer-row svg {
+							display: block;
 						}
 					</style>
 					<link href="${webview.asWebviewUri(vscode.Uri.joinPath(this._context.extensionUri, 'node_modules', '@vscode/codicons', 'dist', 'codicon.css'))}" rel="stylesheet" />
@@ -127,13 +179,21 @@ export class ScratchViewerEditorProvider implements vscode.CustomReadonlyEditorP
 						<div id="green-flag-button" class="codicon codicon-debug-start"></div>
 						<div id="stop-button" class="codicon codicon-debug-stop"></div>
 					</div>
-					<canvas id="scratch-stage"></canvas>
-					<!--<h3>Console:</h3>
-					<pre id="console">some text here
-some more text here
-even more text
-blah
-					</pre>-->
+					<div class="stage">
+						<canvas id="scratch-stage" tabindex="0" aria-label="Scratch stage"></canvas>
+						<form id="answer-form" hidden autocomplete="off">
+							<label id="question" for="answer"></label>
+							<div class="answer-row">
+								<input id="answer" type="text" aria-label="Answer" aria-describedby="question">
+								<button type="submit" aria-label="Submit answer">
+									<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+										<path d="M6 12l4 4 8-8" fill="none" stroke="currentColor"
+											stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
+								</button>
+							</div>
+						</form>
+					</div>
 					<script src="${webview.asWebviewUri(vscode.Uri.joinPath(
 						this._context.extensionUri, 'out', 'viewer-main.js'))}"></script>
 				</body>

@@ -61,31 +61,7 @@
 		e.preventDefault();
 	});
 
-	// Feed keyboard events as VM I/O events.
-	document.addEventListener('keydown', e => {
-		console.log("keydown", e);
-		// Don't capture keys intended for Blockly inputs.
-		if (e.target !== document && e.target !== document.body) {
-			return;
-		}
-		Scratch.vm.postIOData('keyboard', {
-			keyCode: e.keyCode,
-			isDown: true
-		});
-		e.preventDefault();
-	});
-	document.addEventListener('keyup', e => {
-		// Always capture up events,
-		// even those that have switched to other targets.
-		Scratch.vm.postIOData('keyboard', {
-			keyCode: e.keyCode,
-			isDown: false
-		});
-		// E.g., prevent scroll.
-		if (e.target !== document && e.target !== document.body) {
-			e.preventDefault();
-		}
-	});
+	require('./input')(vm, canvas);
 
 	// Run threads
 	vm.start();
